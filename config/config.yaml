@@ -1,0 +1,33 @@
+logging:
+  level: INFO
+
+data:
+  train_path: "data/train (1).csv"
+  test_path: "data/test (1).csv"
+  sample_submission_path: "data/sample_submission (2).csv"
+
+models:
+  random_forest:
+    n_estimators: 250
+    max_features: "sqrt"
+    max_depth: 9
+    criterion: "gini"
+    random_state: 42
+  xgboost:
+    subsample: 0.8
+    n_estimators: 250
+    max_depth: 7
+    learning_rate: 0.05
+    gamma: 0.1
+    colsample_bytree: 0.6
+    random_state: 42
+    use_label_encoder: false
+    eval_metric: "logloss"
+
+preprocessing:
+  test_size: 0.2
+  random_state: 42
+
+output:
+  model_path: "models/"
+  submission_path: "submission.csv"
